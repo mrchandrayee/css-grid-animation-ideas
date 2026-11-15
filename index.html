@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>CSS Grid Animation Ideas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <p class="eyebrow">CSS PLAYGROUND</p>
+    <h1>CSS Grid Animation Ideas</h1>
+    <p class="intro">Seven colorful grid experiments. Hover each tile to explore its animation.</p>
+  </header>
+
+  <main class="gallery">
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Diamond</h2><span>01</span></div>
+      <div class="stage">
+        <div class="grid diamond" aria-label="Diamond grid animation">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>&lt;div class="grid diamond"&gt;
+  &lt;div class="cell"&gt;&lt;/div&gt;
+  <!-- repeat cells -->
+&lt;/div&gt;
+
+/* CSS */
+.diamond {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  transform: rotate(45deg) scale(.82);
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Morph</h2><span>02</span></div>
+      <div class="stage">
+        <div class="grid morph" aria-label="Morphing grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>.morph {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.morph .cell {
+  border-radius: 50%;
+  transition: all .5s ease;
+}
+.morph:hover .cell {
+  border-radius: 10%;
+  transform: rotate(45deg);
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Rotate</h2><span>03</span></div>
+      <div class="stage">
+        <div class="grid rotate" aria-label="Rotating grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>.rotate {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  transition: transform .6s;
+}
+.rotate:hover {
+  transform: rotate(15deg);
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Scale Hover</h2><span>04</span></div>
+      <div class="stage">
+        <div class="grid scale" aria-label="Scale hover grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>.scale {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.scale .cell {
+  transition: transform .3s;
+}
+.scale:hover .cell {
+  transform: scale(1.2);
+  z-index: 1;
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Flip</h2><span>05</span></div>
+      <div class="stage">
+        <div class="grid flip" aria-label="3D flip grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>.flip .cell {
+  transition: transform .6s;
+  backface-visibility: hidden;
+}
+.flip:hover .cell {
+  transform: rotateY(180deg);
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Gradient</h2><span>06</span></div>
+      <div class="stage">
+        <div class="grid gradient" aria-label="Animated gradient grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>.gradient .cell {
+  background: linear-gradient(
+    120deg, #2786ff, #47d7f3, #7860ff
+  );
+  background-size: 300% 300%;
+  animation: gradientFlow 4s ease infinite;
+}
+@keyframes gradientFlow {
+  50% { background-position: 100% 50%; }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="demo-heading"><h2>Pulse</h2><span>07</span></div>
+      <div class="stage">
+        <div class="grid pulse" aria-label="Pulsing grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code-label">HTML / CSS</div>
+      <pre><code>.pulse .cell {
+  animation: pulse 1.5s infinite;
+  animation-delay: calc(var(--i) * .13s);
+}
+@keyframes pulse {
+  50% { transform: scale(.82); opacity: .7; }
+}</code></pre>
+    </section>
+  </main>
+  <footer>Made with CSS Grid · Hover the tiles to replay the effects</footer>
+  <script src="script.js"></script>
+</body>
+</html>
